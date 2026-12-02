@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Icebreakers for six profiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg: oklch(1 0 0); --fg: oklch(0.145 0 0); --muted: oklch(0.97 0 0); --sub: oklch(0.50 0 0); --line: oklch(0.922 0 0); --primary: oklch(0.205 0 0); --on-primary: oklch(0.985 0 0);
+  --c1: #5b7ea0; --c2: #7a68a0; --c3: #c07a55; --c4: #6b78a8; --c5: #c39a2c; --c6: #b85c45; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: oklch(0.145 0 0); --fg: oklch(0.985 0 0); --muted: oklch(0.21 0 0); --sub: oklch(0.708 0 0); --line: oklch(1 0 0 / 12%); --primary: oklch(0.922 0 0); --on-primary: oklch(0.145 0 0); color-scheme: dark; } }
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 "Inter", -apple-system, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2, p { margin: 0; }
+.sub { color: var(--sub); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.top a { color: var(--fg); font-weight: 500; text-decoration: none; background: var(--muted); padding: 7px 14px; border-radius: 999px; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin-top: 10px; }
+.brief { margin-top: 18px; background: var(--muted); border-radius: 16px; padding: 16px 20px; max-width: 64ch; }
+.brief p:last-child { font-size: 18px; font-weight: 600; margin-top: 4px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.cc { border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h2 { font-size: 1.375rem; font-weight: 700; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); }
+.head .sub { font-size: 13px; }
+.ice { background: var(--muted); border-radius: 12px; padding: 12px 14px; }
+.ice b { font-weight: 600; }
+.ice p { font-size: 14.5px; margin-top: 2px; }
+.must { display: flex; flex-wrap: wrap; gap: 8px; }
+.must span { background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 13.5px; padding: 5px 11px; border-radius: 999px; }
+dl { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 10px; margin: 0; font-size: 14.5px; }
+dt { color: var(--sub); font-size: 13px; }
+dd { margin: 0; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="sub">MDIV · Coaching 4 · Situation 3</span><a href="./">Version française</a></div>
+  <h1>Icebreakers for six profiles</h1>
+  <div class="brief">
+    <p class="sub">Brief S3 · Team 3</p>
+    <p>“You will have to integrate a new mentee into your team. Present an icebreaking to your team to integrate this new mentee.”</p>
+  </div>
+  <div class="grid" id="g"></div>
+</div>
+<script>
+const D = [
+  ["Thinker", "Thoughts · Requestive", "Three numbers, one deduction", "Everyone writes three numbers about themselves. The others deduce what they mean.",
+   ["method", "step", "goal", "data", "precise", "analyse", "clear", "logical"],
+   "Facts, figures and a timed 3-step frame: logic and structure.", "Calm, precise, ask questions. Avoid vagueness and emotion."],
+  ["Persister", "Opinions · Requestive", "Our values charter", "Everyone shares one value that matters to them. The team turns them into a charter everyone signs.",
+   ["in my opinion", "believe", "values", "important", "commitment", "respect", "essential", "convinced"],
+   "We talk about what we believe: their values are heard and written into a charter.", "Serious, respectful, ask for their view. Avoid irony and silly games."],
+  ["Harmonizer", "Emotions · Nurturative", "Good-news tea", "Over tea, everyone shares a pleasant moment from their week and how they feel.",
+   ["feel", "warm", "pleasure", "share", "pleasant", "welcome", "happy", "well-being"],
+   "A warm moment where they are welcomed as a person, in a cosy setting (tea, cushions).", "Soft voice, smile, say what you feel. Avoid timers and competition."],
+  ["Imaginer", "Reflections · Directive", "Draw your hideaway", "Everyone silently imagines a calm place, draws it, and the others guess.",
+   ["imagine", "picture", "calm", "silence", "image", "take your time", "reflect", "guess"],
+   "They imagine alone, in silence, guided by short instructions, without being exposed.", "Short imperative sentences, pauses. Avoid forcing them to talk."],
+  ["Rebel", "Reactions · Emotive", "True-False-Crazy", "Everyone tells three stories, two true and one wildly false. The others spot the fake.",
+   ["awesome", "so cool", "I love it", "I hate it", "crazy", "game", "laugh", "have a blast"],
+   "A fun game and gut reactions: instant contact with the whole group.", "Energy, humour, sound effects. Avoid long rules and seriousness."],
+  ["Promoter", "Actions · Directive", "Spaghetti challenge", "Two teams build the tallest spaghetti tower in ten minutes. The new mentee is captain.",
+   ["challenge", "action", "go for it", "deal", "stakes", "win", "bounce back", "concrete"],
+   "A timed challenge with stakes and a captain role: action right away.", "Standing, fast, directive. Avoid long speeches."]
+];
+document.getElementById("g").innerHTML = D.map((d, i) => `
+  <article class="cc" style="--pc:var(--c${i + 1})">
+    <div class="head"><h2><span class="dot"></span>${i + 1} · ${d[0]}</h2><span class="sub">${d[1]}</span></div>
+    <div class="ice"><b>${d[2]}</b><p class="sub">${d[3]}</p></div>
+    <div class="must">${d[4].map(w => `<span>${w}</span>`).join("")}</div>
+    <dl><dt>Why</dt><dd>${d[5]}</dd><dt>Tone</dt><dd>${d[6]}</dd></dl>
+  </article>`).join("");
+</script>
+</body>
+</html>
