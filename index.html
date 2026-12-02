@@ -139,6 +139,11 @@ summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; borde
 
 footer { padding-block: 32px 56px; border-top: 1px solid var(--line); }
 
+/* Termes anglais */
+.en { color: var(--sub); font-size: 13px; font-weight: 400; font-style: italic; }
+.en-big { color: var(--sub); font-weight: 500; font-size: 0.62em; letter-spacing: 0; }
+.cc-head .sub { text-align: right; }
+
 /* Choix de la vue */
 .views { display: inline-flex; gap: 2px; padding: 4px; background: var(--muted); border-radius: 999px; margin-top: 24px; }
 .views button { font: inherit; font-size: 14px; font-weight: 500; border: 0; background: transparent; color: var(--sub); padding: 8px 18px; border-radius: 999px; cursor: pointer; min-height: 36px; }
@@ -416,18 +421,29 @@ const P = [
     ] }
 ];
 
+/* Termes officiels PCM en anglais : perception, canal, besoin */
+const EN = {
+  analyseur: ["Thoughts", "Requestive", "Recognition of work, time structure"],
+  perseverant: ["Opinions", "Requestive", "Recognition of work and convictions"],
+  empathique: ["Emotions", "Nurturative", "Recognition of person, sensory"],
+  imagineur: ["Reflections (inactions)", "Directive", "Solitude"],
+  energiseur: ["Reactions (likes / dislikes)", "Emotive", "Contact"],
+  promoteur: ["Actions", "Directive", "Incentive (excitement)"]
+};
+P.forEach(p => { [p.enP, p.enC, p.enB] = EN[p.id]; });
+
 const NAMES = { A: "Antoine", E: "Édouard" };
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const fmt = s => esc(s).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>").replace(/\(([^)]+)\)/g, '<span class="dida">($1)</span>');
 const col = n => `var(--c${n})`;
 
 document.getElementById("seg").innerHTML = P.map(p =>
-  `<a href="#${p.id}" data-id="${p.id}" style="--pc:${col(p.n)}"><span class="dot"></span>${p.n} · ${p.fr}</a>`).join("");
+  `<a href="#${p.id}" data-id="${p.id}" style="--pc:${col(p.n)}"><span class="dot"></span>${p.n} · ${p.fr} <span class="en">${p.en}</span></a>`).join("");
 
 document.getElementById("rows").innerHTML = P.map(p => `
   <a class="row" href="#${p.id}" style="--pc:${col(p.n)}">
     <span class="dot"></span>
-    <div><div class="t">${p.fr}</div><div class="s">${p.perception}</div></div>
+    <div><div class="t">${p.fr} <span class="en">${p.en}</span></div><div class="s">${p.perception} <span class="en">· ${p.enP}</span></div></div>
     <div class="ice-col"><div class="t">${p.ice.name}</div><div class="s">${p.ice.concept.split(".")[0]}.</div></div>
     <span class="chev" aria-hidden="true">›</span>
   </a>`).join("");
@@ -440,12 +456,12 @@ document.getElementById("profiles").innerHTML = P.map(p => {
   <section class="profile" id="${p.id}" style="--pc:${col(p.n)}">
     <div class="wrap">
       <div class="p-top"><span class="dot"></span>Profil ${p.n} sur 6 · ${p.en} · touche ${p.n}</div>
-      <h2 class="p-name">${p.fr}</h2>
+      <h2 class="p-name">${p.fr} <span class="en-big">${p.en}</span></h2>
       <p class="p-traits sub">${p.traits}</p>
       <div class="facts">
-        <div><span class="sub small">Perception</span><b>${p.perception}</b></div>
-        <div><span class="sub small">Canal</span><b>${p.canal}</b></div>
-        <div><span class="sub small">Besoin</span><b>${p.besoin}</b></div>
+        <div><span class="sub small">Perception</span><b>${p.perception}</b><span class="en">${p.enP}</span></div>
+        <div><span class="sub small">Canal</span><b>${p.canal}</b><span class="en">${p.enC}</span></div>
+        <div><span class="sub small">Besoin</span><b>${p.besoin}</b><span class="en">${p.enB}</span></div>
       </div>
 
       <div class="block">
@@ -513,8 +529,8 @@ const C = {
 document.getElementById("cgrid").innerHTML = P.map(p => `
   <article class="cc" style="--pc:${col(p.n)}">
     <div class="cc-head">
-      <h2 class="cc-name"><span class="dot"></span>${p.n} · ${p.fr}</h2>
-      <span class="sub">${p.perception} · ${p.canal}</span>
+      <h2 class="cc-name"><span class="dot"></span>${p.n} · ${p.fr} <span class="en-big">${p.en}</span></h2>
+      <span class="sub">${p.perception} · ${p.canal}<br><span class="en">${p.enP} · ${p.enC}</span></span>
     </div>
     <div class="cc-ice"><b>${p.ice.name}</b><p class="sub">${p.ice.concept}</p></div>
     <div class="must">${p.must.map(w => `<span>${esc(w)}</span>`).join("")}</div>
