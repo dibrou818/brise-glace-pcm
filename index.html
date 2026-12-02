@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Brise-glace en six profils</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Mise en page : une colonne épurée, neutre (noir, blanc, gris). Vue d'ensemble en liste, puis une section par profil : vocabulaire, brise-glace, pourquoi, jeu, texte replié. La couleur de profil n'apparaît qu'en pastille. */
+:root {
+  --bg: oklch(1 0 0);
+  --fg: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-2: oklch(0.94 0 0);
+  --sub: oklch(0.50 0 0);
+  --line: oklch(0.922 0 0);
+  --primary: oklch(0.205 0 0);
+  --on-primary: oklch(0.985 0 0);
+  --c1: #5b7ea0; --c2: #7a68a0; --c3: #c07a55; --c4: #6b78a8; --c5: #c39a2c; --c6: #b85c45;
+  --font: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: oklch(0.145 0 0); --fg: oklch(0.985 0 0); --muted: oklch(0.21 0 0); --muted-2: oklch(0.269 0 0);
+  --sub: oklch(0.708 0 0); --line: oklch(1 0 0 / 12%); --primary: oklch(0.922 0 0); --on-primary: oklch(0.145 0 0);
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: oklch(0.145 0 0); --fg: oklch(0.985 0 0); --muted: oklch(0.21 0 0); --muted-2: oklch(0.269 0 0);
+  --sub: oklch(0.708 0 0); --line: oklch(1 0 0 / 12%); --primary: oklch(0.922 0 0); --on-primary: oklch(0.145 0 0);
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; }
+.sub { color: var(--sub); }
+.small { font-size: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); flex: none; display: inline-block; }
+
+/* En-tête */
+header { padding-block: 48px 8px; }
+header h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); font-weight: 700; line-height: 1.05; margin-top: 8px; }
+header .lede { margin-top: 12px; max-width: 60ch; font-size: 17px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 28px; }
+.meta div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.meta b { font-size: 17px; font-weight: 600; }
+
+/* Navigation collante */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav .wrap { padding-block: 10px; }
+.seg { display: flex; gap: 2px; padding: 4px; background: var(--muted); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg a { flex: 1 0 auto; text-align: center; text-decoration: none; color: var(--sub); font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg a.on { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px oklch(0 0 0 / 8%); }
+.seg a:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+
+section { padding-block: 40px; }
+.h2 { font-size: 1.5rem; font-weight: 600; }
+
+/* Logique */
+.logic { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.logic li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: baseline; }
+.logic li span { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sub); }
+
+/* Vue d'ensemble */
+.rows { margin-top: 16px; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1.2fr) 16px; gap: 14px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; min-height: 60px; }
+.row:hover { background: var(--muted); }
+.row:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.row .t { font-weight: 600; }
+.row .s { font-size: 14px; color: var(--sub); }
+.row .chev { color: var(--sub); }
+.row > div { min-width: 0; }
+
+/* Section profil */
+.profile { border-top: 8px solid var(--muted); scroll-margin-top: 64px; }
+.p-top { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub); }
+.p-name { font-size: clamp(2.25rem, 9vw, 2.9rem); font-weight: 700; line-height: 1.05; margin-top: 6px; }
+.p-traits { margin-top: 6px; font-size: 17px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.facts div { display: flex; flex-direction: column; gap: 2px; }
+.facts b { font-weight: 600; }
+
+.block { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.block h3 { font-size: 1.125rem; font-weight: 600; }
+.block .hint { font-size: 14px; color: var(--sub); margin-top: -6px; }
+
+/* Vocabulaire officiel */
+.vocab { background: var(--muted); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.must { display: flex; flex-wrap: wrap; gap: 8px; }
+.must span { background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 15px; padding: 7px 14px; border-radius: 999px; }
+.vrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.vrow > span { font-size: 13px; color: var(--sub); font-weight: 500; }
+.vrow p { font-size: 15px; line-height: 1.7; }
+.vlabel { font-size: 13px; color: var(--sub); font-weight: 500; }
+
+/* Brise-glace */
+.ice { border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.ice-name { font-size: 1.5rem; font-weight: 700; }
+.ice-concept { font-size: 17px; }
+.steps { display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
+.steps li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; counter-increment: s; }
+.steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--muted-2); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.ice-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ice-meta b { font-weight: 600; }
+
+.bullets { display: flex; flex-direction: column; gap: 10px; }
+.bullets li { list-style: none; padding-left: 18px; position: relative; }
+.bullets li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--pc); }
+.bullets li b { font-weight: 600; }
+.avoid { font-size: 15px; background: var(--muted); border-radius: 12px; padding: 12px 14px; }
+.avoid b { font-weight: 600; }
+
+/* Texte de la scène */
+details { border: 1px solid var(--line); border-radius: var(--r); }
+summary { cursor: pointer; list-style: none; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; min-height: 52px; }
+summary::-webkit-details-marker { display: none; }
+summary .sub { font-weight: 400; font-size: 14px; }
+summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--sub); border-bottom: 2px solid var(--sub); transform: rotate(45deg); transition: transform .2s ease-out; flex: none; margin-top: -4px; }
+details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: var(--r); }
+.script { padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.line { display: flex; flex-direction: column; gap: 2px; }
+.who { font-size: 13px; font-weight: 600; color: var(--sub); }
+.say { font-size: 16.5px; line-height: 1.6; }
+.dida { font-style: italic; color: var(--sub); }
+.say mark { background: none; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--pc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+footer { padding-block: 32px 56px; border-top: 1px solid var(--line); }
+
+/* Choix de la vue */
+.views { display: inline-flex; gap: 2px; padding: 4px; background: var(--muted); border-radius: 999px; margin-top: 24px; }
+.views button { font: inherit; font-size: 14px; font-weight: 500; border: 0; background: transparent; color: var(--sub); padding: 8px 18px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.views button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px oklch(0 0 0 / 8%); }
+.views button:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+body.is-compact #full, body.is-compact .nav { display: none; }
+body:not(.is-compact) #compact { display: none; }
+
+/* Vue compacte */
+#compact { padding-block: 16px 40px; }
+.wide { max-width: 1120px; }
+.cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cc { --pc: inherit; border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cc-name { font-size: 1.375rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.cc-head .sub { font-size: 13px; }
+.cc-ice { background: var(--muted); border-radius: 12px; padding: 12px 14px; }
+.cc-ice b { font-weight: 600; }
+.cc-ice p { font-size: 14.5px; margin-top: 2px; }
+.cc .must span { font-size: 13.5px; padding: 5px 11px; }
+.cc dl { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px 10px; margin: 0; font-size: 14.5px; }
+.cc dt { color: var(--sub); font-size: 13px; padding-top: 1px; }
+.cc dd { margin: 0; min-width: 0; }
+@media (max-width: 760px) { .cgrid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 560px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .row { grid-template-columns: 24px minmax(0, 1fr) 16px; }
+  .row .ice-col { grid-column: 2; }
+  .row .chev { grid-row: 1; grid-column: 3; }
+  .vrow { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
+</style>
+
+<header>
+  <div class="wrap">
+    <p class="sub small">MDIV · Coaching 4 · Situation 3</p>
+    <h1>Brise-glace en six profils</h1>
+    <p class="lede sub">Intégrer Sacha, un nouveau mentee, dans l'équipe avec un brise-glace. Le profil est tiré le jour même : on présente le brise-glace qui lui correspond, dans son vocabulaire.</p>
+    <div class="meta">
+      <div><span class="sub small">Qui joue</span><b>Antoine · Édouard</b></div>
+      <div><span class="sub small">Format</span><b>2 profils tirés, ≈ 1 min</b></div>
+      <div><span class="sub small">Vocabulaire</span><b>12 pts sur 20</b></div>
+      <div><span class="sub small">Support</span><b>Aucun</b></div>
+    </div>
+    <div class="views" role="group" aria-label="Vue">
+      <button type="button" id="v-compact" aria-pressed="true">Compact</button>
+      <button type="button" id="v-full" aria-pressed="false">Complet</button>
+    </div>
+  </div>
+</header>
+
+<section id="compact">
+  <div class="wrap wide"><div class="cgrid" id="cgrid"></div></div>
+</section>
+
+<div id="full">
+
+<nav class="nav" aria-label="Profils">
+  <div class="wrap"><div class="seg" id="seg"></div></div>
+</nav>
+
+<main>
+  <section id="logique">
+    <div class="wrap">
+      <h2 class="h2">La logique</h2>
+      <ul class="logic">
+        <li><span>1</span><p><b>Les mots</b> : on parle dans la perception du profil, avec le vocabulaire officiel. C'est ce qui rapporte le plus de points.</p></li>
+        <li><span>2</span><p><b>La façon de parler</b> : on prend son canal (interrogatif, nourricier, directif ou émotif).</p></li>
+        <li><span>3</span><p><b>Le brise-glace</b> : l'activité elle-même répond à son besoin psychologique (structure, convictions, chaleur, solitude, contact ou défi).</p></li>
+        <li><span>4</span><p><b>On improvise</b> : retenir le concept et les mots à placer suffit. Le texte complet sert de modèle.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ensemble" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="h2">Six profils, six brise-glace</h2>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <div id="profiles"></div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap sub small">Vocabulaire tiré du Petit Robert des Perceptions (Kahler, v1.2.0). Profils d'après le Mémo PCM (Kahler Communications, V1.0.7-2022). Touches 1 à 6 : comme sur la télécommande du salon 3D.</div>
+</footer>
+
+<script>
+const P = [
+  { id: "analyseur", n: 1, fr: "Analyseur", en: "Thinker", traits: "Logique, responsable, organisé.",
+    perception: "Pensées factuelles", canal: "Interrogatif", besoin: "Structure du temps, reconnaissance du travail",
+    must: ["méthode", "étape", "objectif", "données", "précis", "analyser", "clair", "qu'en pensez-vous ?"],
+    vocab: {
+      Verbes: "analyser, organiser, planifier, structurer, préciser, calculer, comparer, mesurer, déduire, démontrer, expliquer, informer",
+      Noms: "méthode, étape, objectif, données, information, planification, critère, résultats, processus, échéancier, temps, tableau de bord",
+      Adjectifs: "logique, clair, précis, structuré, factuel, exact, cohérent, détaillé, rigoureux, vérifié, chiffré"
+    },
+    ice: { name: "Trois chiffres, une déduction",
+      concept: "Chacun écrit trois chiffres qui le décrivent. Les autres déduisent ce qu'ils signifient.",
+      steps: ["Chacun note trois chiffres sur lui (année, nombre de langues, record…).", "Les autres posent une question précise et proposent une hypothèse.", "On compare avec la vraie réponse et on note les points communs au tableau."],
+      duree: "15 min", materiel: "Tableau blanc, feutres, planning affiché" },
+    why: [
+      "<b>Perception pensées factuelles</b> : on échange des faits et des chiffres, pas des émotions.",
+      "<b>Besoin de structure</b> : trois étapes, un horaire, une durée annoncée.",
+      "<b>Canal interrogatif</b> : on lui pose des questions et on lui demande son avis sur la méthode.",
+      "Il ne partage que les informations qu'il choisit, sans se mettre en scène."
+    ],
+    play: ["Ton posé, rythme régulier, phrases complètes.", "Montrer le tableau blanc, regarder sa montre, annoncer l'heure.", "Donner un exemple chiffré pour lancer."],
+    avoid: "Le flou (« on verra bien »), l'émotion, les blagues, dépasser le temps annoncé.",
+    lines: [
+      ["A", "Bonjour à tous. Comme prévu à l'ordre du jour, 9 h 10 : intégration de Sacha. Nous avons préparé une [[méthode]] simple, en trois [[étapes]], [[temps]] prévu : quinze minutes."],
+      ["E", "(montre le tableau blanc) [[Étape]] 1 : chacun écrit trois chiffres qui le décrivent. Par exemple : 2004, mon année de naissance ; 3, les langues que je parle ; 42, mon temps moyen sur 10 km."],
+      ["A", "[[Étape]] 2 : les autres [[analysent]] et [[déduisent]] ce que signifie chaque chiffre. Une question [[précise]] par personne, pas plus."],
+      ["E", "[[Étape]] 3 : on [[compare]] les hypothèses aux réponses [[exactes]], et on note les points communs dans ce [[tableau]]."],
+      ["A", "L'[[objectif]] est [[clair]] : dans quinze minutes, vous aurez des [[informations]] [[factuelles]] sur Sacha, et Sacha sur vous."],
+      ["E", "Sacha, quelles [[données]] es-tu prêt à partager ? Et vous, qu'en pensez-vous : le [[temps]] prévu est-il suffisant ?"],
+      ["A", "(regarde sa montre) Il est 9 h 12. On commence, dans l'ordre alphabétique."]
+    ] },
+  { id: "perseverant", n: 2, fr: "Persévérant", en: "Persister", traits: "Engagé, observateur, consciencieux.",
+    perception: "Opinions", canal: "Interrogatif", besoin: "Reconnaissance des convictions et de l'engagement",
+    must: ["à mon avis", "croire", "valeurs", "important", "engagement", "respect", "essentiel", "quel est ton avis ?"],
+    vocab: {
+      Verbes: "croire, penser, estimer, considérer, s'engager, contribuer, devoir, débattre, persévérer, aller au bout des choses, se positionner",
+      Noms: "valeurs, convictions, engagement, respect, loyauté, confiance, honnêteté, mission, opinion, intégrité, éthique, sens",
+      Adjectifs: "important, essentiel, fondamental, juste, engagé, sérieux, convaincu, primordial, indispensable, légitime",
+      Expressions: "à mon avis, selon moi, de mon point de vue, à mon sens, personnellement"
+    },
+    ice: { name: "La charte de nos convictions",
+      concept: "Chacun présente une valeur qui compte pour lui. L'équipe en tire une charte signée par tous.",
+      steps: ["Chacun nomme une valeur importante pour lui et explique pourquoi.", "On débat et on garde les cinq valeurs qui comptent le plus.", "On rédige la charte d'équipe et chacun la signe, Sacha compris."],
+      duree: "20 min", materiel: "Une feuille « Charte d'équipe », stylos" },
+    why: [
+      "<b>Perception opinions</b> : on parle de ce qu'on croit et de ce qui est important.",
+      "<b>Besoin de reconnaissance des convictions</b> : ses valeurs sont écoutées et inscrites dans la charte.",
+      "<b>Canal interrogatif</b> : on lui demande son avis, on ne lui impose rien.",
+      "La charte donne un sens et un engagement durable, ce qu'il respecte."
+    ],
+    play: ["Ton sérieux et respectueux.", "Commencer par donner sa propre valeur, avec « personnellement ».", "Remercier pour l'engagement de chacun."],
+    avoid: "Un jeu futile, l'ironie sur les valeurs, imposer notre opinion.",
+    lines: [
+      ["E", "Bonsoir à tous. [[À notre avis]], accueillir Sacha est une vraie responsabilité, et nous tenions à le faire [[sérieusement]]."],
+      ["A", "Nous [[croyons]] qu'une équipe tient grâce à des [[valeurs]] partagées. Voici le brise-glace : chacun présente une valeur qui est [[essentielle]] pour lui, et explique pourquoi."],
+      ["E", "[[Personnellement]], je commence : pour moi, c'est la [[loyauté]]. Quand je [[m'engage]] auprès de quelqu'un, je [[vais au bout des choses]]."],
+      ["A", "Ensuite, on rédige ensemble une charte d'équipe avec les valeurs que nous [[considérons]] comme [[fondamentales]]. Chacun la signe, Sacha compris."],
+      ["E", "Sacha, quel est ton [[avis]] ? Qu'est-ce qui est [[important]] pour toi dans une équipe ?"],
+      ["A", "Et vous, [[de votre point de vue]], quelle valeur mérite d'y figurer en premier ? Nous [[respecterons]] chaque [[opinion]]."],
+      ["E", "Votre [[engagement]] dans ce mentorat est remarquable. Merci de lui donner ce [[sens]]."]
+    ] },
+  { id: "empathique", n: 3, fr: "Empathique", en: "Harmonizer", traits: "Compatissant, sensible, chaleureux.",
+    perception: "Émotions", canal: "Nourricier", besoin: "Reconnaissance de la personne, confort",
+    must: ["ressentir", "chaleureux", "plaisir", "partager", "agréable", "accueillir", "heureux", "comment te sens-tu ?"],
+    vocab: {
+      Verbes: "sentir, ressentir, éprouver, accueillir, écouter, partager, soutenir, accompagner, encourager, apprécier, prendre soin, être touché",
+      Noms: "plaisir, harmonie, relation, bien-être, partage, ensemble, ambiance, joie, douceur, cocon, sensation, échange",
+      Adjectifs: "agréable, chaleureux, doux, sensible, joyeux, heureux, harmonieux, attentif, réconfortant, compréhensif, amical"
+    },
+    ice: { name: "Le thé des bonnes nouvelles",
+      concept: "Autour d'un thé, chacun partage un moment agréable de sa semaine et dit comment il se sent.",
+      steps: ["On s'installe confortablement : thé, biscuits, coussins.", "Tour de table : un souvenir agréable de la semaine, puis son humeur en un mot.", "On accueille chaque réponse avec douceur et on termine par un mot gentil pour Sacha."],
+      duree: "15 min", materiel: "Thé, biscuits, coussins, lumière douce" },
+    why: [
+      "<b>Perception émotions</b> : on parle de ressentis, de plaisir, d'ambiance.",
+      "<b>Besoin de reconnaissance de la personne</b> : on l'accueille pour qui il est, pas pour ce qu'il fait.",
+      "<b>Besoin sensoriel</b> : le thé, les biscuits et le cadre cosy comptent autant que l'activité.",
+      "<b>Canal nourricier</b> : on prend soin de lui, dans un groupe chaleureux où il se sent bien."
+    ],
+    play: ["Voix douce, sourire, on se penche vers lui.", "Dire ce qu'on ressent soi-même pour ouvrir.", "Laisser du temps, ne jamais presser."],
+    avoid: "Le chrono, la compétition, un ton froid ou pressé, les questions techniques.",
+    lines: [
+      ["A", "(sourire, voix douce) Bonjour à tous, je suis vraiment [[heureux]] de vous voir. Sacha, on est ravis de t'[[accueillir]] parmi nous."],
+      ["E", "On a préparé un petit moment [[chaleureux]] : installez-vous [[confortablement]], servez-vous un thé, il y a des biscuits."],
+      ["A", "Le brise-glace s'appelle « le thé des bonnes nouvelles ». Chacun [[partage]] un souvenir [[agréable]] de la semaine, un moment qui lui a fait [[plaisir]]."],
+      ["E", "Et on dit aussi ce qu'on [[ressent]] aujourd'hui, en un mot. Moi, je me sens [[joyeux]], et un peu [[touché]] d'accueillir quelqu'un de nouveau."],
+      ["A", "Sacha, prends ton temps, on est là pour t'[[écouter]]. Comment tu te [[sens]], en arrivant dans l'équipe ?"],
+      ["E", "L'idée, c'est que chacun se sente [[bien]] ici, dans une [[ambiance]] [[douce]], [[ensemble]]."],
+      ["A", "(main sur le cœur) Merci d'être là, tous. Ça nous [[touche]] beaucoup."]
+    ] },
+  { id: "imagineur", n: 4, fr: "Imagineur", en: "Imaginer", traits: "Imaginatif, réfléchi, calme.",
+    perception: "Inactions (réflexions)", canal: "Directif", besoin: "Solitude, du temps pour soi",
+    must: ["imaginer", "visualiser", "calme", "silence", "image", "prendre le temps", "réfléchir", "deviner"],
+    vocab: {
+      Verbes: "imaginer, visualiser, voir, se représenter, se projeter, réfléchir, prendre le temps, prendre du recul, rêver, deviner, schématiser",
+      Noms: "image, vision, silence, calme, réflexion, perspective, horizon, rêve, univers, dessin, formes, pause",
+      Adjectifs: "calme, paisible, tranquille, imagé, possible, imaginaire, abstrait, mystérieux"
+    },
+    ice: { name: "Dessine ton refuge",
+      concept: "Chacun imagine en silence un lieu où il se sent calme, le dessine, et les autres devinent.",
+      steps: ["Yeux fermés pendant une minute : visualiser un endroit calme.", "Le dessiner en silence pendant cinq minutes.", "Chacun montre son dessin en une phrase et les autres devinent. On peut passer son tour."],
+      duree: "15 min", materiel: "Carnets, crayons, lumière tamisée" },
+    why: [
+      "<b>Perception inactions</b> : imaginer, visualiser, réfléchir avant d'agir.",
+      "<b>Besoin de solitude</b> : il a un vrai temps seul, pendant le dessin.",
+      "<b>Canal directif</b> : des consignes courtes et claires, l'une après l'autre.",
+      "Il n'a pas à beaucoup parler de lui ni à se lancer devant le groupe."
+    ],
+    play: ["Phrases courtes, à l'impératif, voix lente.", "Laisser de vrais silences entre les consignes.", "Lui dire qu'il peut garder son dessin pour lui."],
+    avoid: "Le forcer à parler, les longues questions ouvertes, l'agitation, le bruit.",
+    lines: [
+      ["E", "(voix posée, lentement) Bonsoir. Installez-vous. Prenez un carnet et un crayon."],
+      ["A", "Fermez les yeux. [[Imaginez]] un endroit où vous vous sentez au [[calme]]."],
+      ["E", "[[Visualisez]]-le. Les [[formes]]. La lumière. Le [[silence]]."],
+      ["A", "Ouvrez les yeux. [[Dessinez]] cet endroit. Cinq minutes. Sans parler."],
+      ["E", "Sacha, toi aussi. [[Prends le temps]] qu'il te faut."],
+      ["A", "Ensuite, chacun montre son [[dessin]]. Une phrase, pas plus. Les autres [[devinent]] ce qu'il [[représente]]."],
+      ["E", "Si tu préfères garder ton [[image]] pour toi, Sacha, c'est possible. [[Réfléchis]]-y, puis reviens vers nous."],
+      ["A", "(trois secondes de silence) On commence. Maintenant."]
+    ] },
+  { id: "energiseur", n: 5, fr: "Énergiseur", en: "Rebel", traits: "Spontané, créatif, ludique.",
+    perception: "Réactions (j'aime / j'aime pas)", canal: "Émotif", besoin: "Contact, du fun",
+    must: ["génial", "trop cool", "j'adore", "je déteste", "dingue", "jeu", "rigoler", "s'éclater"],
+    vocab: {
+      Verbes: "adorer, détester, s'amuser, rigoler, se marrer, s'éclater, jouer, blaguer, taquiner, inventer, improviser, surprendre",
+      Noms: "jeu, fête, rire, blague, surprise, gag, pote, copain, truc, machin, délire",
+      Adjectifs: "génial, cool, fun, chouette, dingue, fou, marrant, rigolo, énorme, décalé, hyper…, méga…, super…",
+      Bruitages: "waouh, yes, top, pouet pouet, boum : onomatopées et mots inventés bienvenus"
+    },
+    ice: { name: "Le Vrai-Faux-Ouf",
+      concept: "Chacun raconte trois anecdotes, deux vraies et une fausse complètement délirante. Les autres trouvent l'intrus.",
+      steps: ["Chacun prépare trois anecdotes en une minute.", "Il les raconte, le groupe vote pour la fausse.", "Celui qui trouve le plus d'intrus gagne le bonnet ridicule."],
+      duree: "15 min", materiel: "Un bonnet ridicule, de la musique" },
+    why: [
+      "<b>Perception réactions</b> : on réagit à chaud, on adore, on déteste, on rit.",
+      "<b>Besoin de contact</b> : il interagit avec tout le monde dès la première minute.",
+      "<b>Canal émotif</b> : énergie, humour et bruitages, sans cadre lourd.",
+      "Le jeu le place tout de suite dans la bande."
+    ],
+    play: ["Entrer avec énergie, grands gestes, sourire.", "Réagir à tout : « Trop cool ! », « J'adore ! ».", "Faire des bruitages, inventer des mots."],
+    avoid: "Les règles longues, le ton sérieux, les consignes rigides, les chiffres.",
+    lines: [
+      ["A", "(entre en sautillant) Salut la team ! Waouh, Sacha est là ! [[Trop cool]] !"],
+      ["E", "Bon, les réunions trop sérieuses, on [[déteste]]. Alors on a [[inventé]] un [[jeu]] : le Vrai-Faux-Ouf !"],
+      ["A", "Le principe est [[hyper]] simple : chacun balance trois anecdotes. Deux vraies, une complètement fausse, la plus [[dingue]] possible."],
+      ["E", "Exemple : un, j'ai mangé une sauterelle au Mexique. Deux, j'ai chanté devant trois cents personnes. Trois, j'ai un chat qui s'appelle Brioche. Alors, c'est laquelle ?"],
+      ["A", "Le faux, c'est la chanson : il chante comme une casserole ! (imite une trompette) [[Pouet pouet]] !"],
+      ["E", "Celui qui trouve le plus de faux gagne le [[méga]] trophée : un bonnet [[rigolo]] à porter toute la réunion. J'[[adore]] !"],
+      ["A", "Sacha, tu commences ? T'inquiète, c'est juste pour [[rigoler]]. Ça te plaît ? Allez, go, on [[s'éclate]] !"]
+    ] },
+  { id: "promoteur", n: 6, fr: "Promoteur", en: "Promoter", traits: "Adaptable, persuasif, charmeur.",
+    perception: "Actions", canal: "Directif", besoin: "Excitation, des défis",
+    must: ["défi", "action", "foncer", "deal", "enjeu", "gagner", "rebondir", "concret"],
+    vocab: {
+      Verbes: "faire, foncer, agir, décider, oser, gagner, rebondir, relever, conclure, avancer, tenter, réussir",
+      Noms: "défi, action, deal, enjeu, challenge, compétition, récompense, gain, opportunité, chance, réussite, record",
+      Adjectifs: "concret, rapide, immédiat, stimulant, excitant, unique, meilleur, pratique, fort"
+    },
+    ice: { name: "Le défi Spaghetti",
+      concept: "Deux équipes construisent la tour la plus haute avec des spaghettis en dix minutes. Sacha est capitaine.",
+      steps: ["Deux équipes, Sacha capitaine de l'une et choisit ses coéquipiers.", "Dix minutes chrono : 20 spaghettis, 1 m de scotch, un marshmallow au sommet.", "La tour la plus haute gagne : l'équipe choisit le resto du prochain déjeuner."],
+      duree: "10 min", materiel: "Spaghettis, scotch, marshmallows, chrono" },
+    why: [
+      "<b>Perception actions</b> : on fait au lieu de parler.",
+      "<b>Besoin d'excitation</b> : un défi, un chrono, un record et une récompense.",
+      "<b>Canal directif</b> : des consignes courtes, on lance et on y va.",
+      "Le rôle de capitaine le met en avant dès son arrivée."
+    ],
+    play: ["Debout, rythme rapide, phrases courtes.", "Claquer des mains, lancer le chrono sur le téléphone.", "Annoncer l'enjeu et le record à battre."],
+    avoid: "Les longs discours, le tour de table sur les émotions, les détails de méthode.",
+    lines: [
+      ["E", "(claque des mains) OK, on y va. Sacha, bienvenue. Pas de grands discours : on passe à l'[[action]]."],
+      ["A", "Le [[défi]] : deux équipes, vingt spaghettis, un mètre de scotch, un marshmallow. Construisez la tour la plus haute. Dix minutes chrono."],
+      ["E", "Sacha, tu es capitaine de l'équipe A. Tu [[décides]] de tes coéquipiers. [[Maintenant]]."],
+      ["A", "L'[[enjeu]] : l'équipe qui [[gagne]] choisit le resto de notre prochain déjeuner. C'est le [[deal]]."],
+      ["E", "Pas de plan parfait. On [[tente]], on rate, on [[rebondit]]. Ceux qui [[osent]] [[gagnent]]."],
+      ["A", "(sort son téléphone) Le [[record]] à battre : soixante-quatorze centimètres."],
+      ["E", "Prêts ? Chrono lancé. [[Foncez]] !"]
+    ] }
+];
+
+const NAMES = { A: "Antoine", E: "Édouard" };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const fmt = s => esc(s).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>").replace(/\(([^)]+)\)/g, '<span class="dida">($1)</span>');
+const col = n => `var(--c${n})`;
+
+document.getElementById("seg").innerHTML = P.map(p =>
+  `<a href="#${p.id}" data-id="${p.id}" style="--pc:${col(p.n)}"><span class="dot"></span>${p.n} · ${p.fr}</a>`).join("");
+
+document.getElementById("rows").innerHTML = P.map(p => `
+  <a class="row" href="#${p.id}" style="--pc:${col(p.n)}">
+    <span class="dot"></span>
+    <div><div class="t">${p.fr}</div><div class="s">${p.perception}</div></div>
+    <div class="ice-col"><div class="t">${p.ice.name}</div><div class="s">${p.ice.concept.split(".")[0]}.</div></div>
+    <span class="chev" aria-hidden="true">›</span>
+  </a>`).join("");
+
+document.getElementById("profiles").innerHTML = P.map(p => {
+  const words = p.lines.reduce((n, l) => n + l[1].replace(/\[\[|\]\]/g, "").replace(/\([^)]*\)/g, "").split(/\s+/).filter(Boolean).length, 0);
+  const marks = p.lines.reduce((n, l) => n + (l[1].match(/\[\[/g) || []).length, 0);
+  const sec = Math.round(words / 2.6);
+  return `
+  <section class="profile" id="${p.id}" style="--pc:${col(p.n)}">
+    <div class="wrap">
+      <div class="p-top"><span class="dot"></span>Profil ${p.n} sur 6 · ${p.en} · touche ${p.n}</div>
+      <h2 class="p-name">${p.fr}</h2>
+      <p class="p-traits sub">${p.traits}</p>
+      <div class="facts">
+        <div><span class="sub small">Perception</span><b>${p.perception}</b></div>
+        <div><span class="sub small">Canal</span><b>${p.canal}</b></div>
+        <div><span class="sub small">Besoin</span><b>${p.besoin}</b></div>
+      </div>
+
+      <div class="block">
+        <h3>Vocabulaire officiel</h3>
+        <p class="hint">6 points par scène se jouent ici. Placer au moins ces huit mots.</p>
+        <div class="vocab">
+          <div class="must">${p.must.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+          ${Object.entries(p.vocab).map(([k, v]) => `<div class="vrow"><span>${k}</span><p>${esc(v)}</p></div>`).join("")}
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Le brise-glace</h3>
+        <div class="ice">
+          <div><p class="ice-name">${p.ice.name}</p><p class="ice-concept sub" style="margin-top:6px">${p.ice.concept}</p></div>
+          <ol class="steps" style="padding:0;margin:0">${p.ice.steps.map(s => `<li><span>${s}</span></li>`).join("")}</ol>
+          <div class="ice-meta"><span><span class="sub">Durée</span> <b>${p.ice.duree}</b></span><span><span class="sub">Matériel</span> <b>${p.ice.materiel}</b></span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Pourquoi ce brise-glace</h3>
+        <ul class="bullets">${p.why.map(w => `<li>${w}</li>`).join("")}</ul>
+      </div>
+
+      <div class="block">
+        <h3>Comment le jouer</h3>
+        <ul class="bullets">${p.play.map(w => `<li>${w}</li>`).join("")}</ul>
+        <p class="avoid"><b>À éviter</b> : ${p.avoid}</p>
+      </div>
+
+      <div class="block">
+        <details>
+          <summary><span>Texte de la scène</span><span class="sub">≈ ${Math.floor(sec / 60)} min ${String(sec % 60).padStart(2, "0")} s · ${marks} mots du vocabulaire</span></summary>
+          <div class="script">${p.lines.map(([w, t]) => `
+            <div class="line"><span class="who">${NAMES[w]}</span><p class="say">${fmt(t)}</p></div>`).join("")}
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>`;
+}).join("");
+
+/* Onglet actif selon la section visible */
+const links = [...document.querySelectorAll(".seg a")];
+const setOn = id => links.forEach(a => {
+  const on = a.dataset.id === id;
+  a.classList.toggle("on", on);
+  if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+});
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) setOn(e.target.id); });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".profile").forEach(s => io.observe(s));
+
+/* Vue compacte */
+const C = {
+  analyseur: ["Des faits, des chiffres et un cadre en 3 étapes chronométré : logique et structure.", "Posé, précis, par questions. Éviter le flou et l'émotion."],
+  perseverant: ["On parle de ce qu'on croit : ses valeurs sont écoutées et inscrites dans une charte qui engage.", "Sérieux, respectueux, on demande son avis. Éviter l'ironie et le jeu futile."],
+  empathique: ["Un moment chaleureux où on l'accueille comme personne, dans un cadre doux (thé, coussins).", "Voix douce, sourire, on dit ce qu'on ressent. Éviter le chrono et la compétition."],
+  imagineur: ["Il imagine seul, en silence, guidé par des consignes courtes, sans devoir s'exposer.", "Phrases courtes à l'impératif, des silences. Éviter de le forcer à parler."],
+  energiseur: ["Un jeu drôle et des réactions à chaud : contact immédiat avec toute la bande.", "Énergie, humour, bruitages. Éviter les règles longues et le sérieux."],
+  promoteur: ["Un défi chronométré avec un enjeu et un rôle de capitaine : de l'action tout de suite.", "Debout, rapide, directif. Éviter les longs discours."]
+};
+document.getElementById("cgrid").innerHTML = P.map(p => `
+  <article class="cc" style="--pc:${col(p.n)}">
+    <div class="cc-head">
+      <h2 class="cc-name"><span class="dot"></span>${p.n} · ${p.fr}</h2>
+      <span class="sub">${p.perception} · ${p.canal}</span>
+    </div>
+    <div class="cc-ice"><b>${p.ice.name}</b><p class="sub">${p.ice.concept}</p></div>
+    <div class="must">${p.must.map(w => `<span>${esc(w)}</span>`).join("")}</div>
+    <dl>
+      <dt>Pourquoi</dt><dd>${C[p.id][0]}</dd>
+      <dt>Ton</dt><dd>${C[p.id][1]}</dd>
+    </dl>
+  </article>`).join("");
+
+const vC = document.getElementById("v-compact"), vF = document.getElementById("v-full");
+const setView = compact => {
+  document.body.classList.toggle("is-compact", compact);
+  vC.setAttribute("aria-pressed", compact);
+  vF.setAttribute("aria-pressed", !compact);
+  try { localStorage.setItem("vue", compact ? "compact" : "full"); } catch (e) {}
+};
+let saved = "compact";
+try { saved = localStorage.getItem("vue") || "compact"; } catch (e) {}
+setView(saved !== "full");
+vC.addEventListener("click", () => setView(true));
+vF.addEventListener("click", () => setView(false));
+
+/* Touches 1 à 6, comme sur le studio 3D */
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 6) setView(false);
+  if (n >= 1 && n <= 6) document.getElementById(P[n - 1].id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+</script>
+
+</body>
+</html>
